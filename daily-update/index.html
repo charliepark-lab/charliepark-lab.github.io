@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z/642dE59EalO8Lw9Efe1E6Et7qb76hRJvSqtimz7eA=' 'sha256-Ac7CBRoPM4SZ7TVy3O3wM/89ssKjHaYzoM7S7PboMnI=' 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; connect-src https://script.google.com https://script.googleusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#075a18">
+<title>Daily Update</title>
+<meta name="description" content="아이의 수업 기록을 확인하고 서명해 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Update">
+<meta property="og:description" content="아이의 수업 기록을 확인하고 서명해 주세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23075a18%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2713%27%20fill%3D%27%239be36a%27%2F%3E%3C%2Fsvg%3E">
+<style>
+html,body{margin:0;height:100%;background:#f6f4ec}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Segoe UI',system-ui,sans-serif;color:#111827;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#pea-wait{box-sizing:border-box;margin:0;padding:72px 24px 24px;max-width:560px;font-size:18px;font-weight:700;line-height:1.6;word-break:keep-all;opacity:0;-webkit-animation:peawait 1ms linear 3s forwards;animation:peawait 1ms linear 3s forwards}
+#pea-wait a{color:#111827;text-decoration:underline}
+@-webkit-keyframes peawait{to{opacity:1}}
+@keyframes peawait{to{opacity:1}}
+</style>
+<noscript><style>#pea-wait{-webkit-animation:none;animation:none;opacity:1}</style></noscript>
+</head>
+<body>
+<p id="pea-wait">화면이 열리지 않으면 Chrome이나 Safari에서 이 주소를 다시 열어 주세요.</p>
+<script>
+/* PEA-I Portal: the parent's Daily Update (sign-in, opening screen, the child's page).
+   Built by src/parent/mk.js from parent_tpl.html and runtime.src.js; change those and rebuild, do not edit this block by hand.
+   It lives in a shadow root on a fixed host and keeps what it shows in memory. It asks the server through four calls of its own
+   (parentFind, parentIn, parentLoad, parentSign); on a server without them it shows the two model families kept in this block.
+   window.PEAParent.open({onExit, teacherOf}) opens it over the page (teacherOf(class) may name the class's teacher); .close() takes it away; .isOpen() says whether it is up. */
+(function(){
+'use strict';
+if(window.PEAParent&&typeof window.PEAParent.open==='function')return;
+var TPL='<div data-k="0" ref="{{setRoot}}" style="height:100%;position:relative;overflow:hidden;box-sizing:border-box;font-family:\'Pretendard Variable\',Pretendard,\'Noto Sans KR\',\'Segoe UI\',system-ui,sans-serif;font-size:16px;font-weight:500;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;color:#111827;background:#f6f4ec"> <sc-if value="{{isLogin}}"> <div data-k="1" class="{{scCls}}" style="{{loginWrap}}"> <div data-k="2" style="{{brandOut}}"> <div data-k="3" style="{{brandIn}}"> <sc-if value="{{hasBack}}"><button data-k="4" type="button" class="fw fi" onClick="{{back}}" aria-label="처음 화면으로" style="{{backStyle}}"><svg data-k="5" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-k="6" d="M19 12H5M12 5l-7 7 7 7"/><\/svg><\/button><\/sc-if> <div data-k="7" role="img" aria-label="PEA-I" style="{{brandMark}}">PEA<span data-k="8" style="{{brandPea}}"><\/span>I<\/div> <h1 data-k="9" style="{{brandTitle}}">Daily Update<\/h1> <div data-k="a" style="{{brandSub}}">아이의 수업 기록을 확인하고 서명해 주세요.<\/div> <\/div> <\/div> <div data-k="b" style="{{formOut}}"> <div data-k="c" style="{{formIn}}"> <sc-if value="{{wide}}"><h2 data-k="d" style="margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.3">로그인<\/h2><\/sc-if> <div data-k="e" data-sw="no" style="{{noWrap}}"> <label data-k="f" style="display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:700">출결번호 <input data-k="g" type="text" name="pea-no" value="{{no}}" onChange="{{typeNo}}" onClick="{{openNo}}" inputmode="numeric" maxlength="6" autocomplete="off" style="height:54px;box-sizing:border-box;padding:0 16px;border-radius:12px;border:1.5px solid #5f7d67;background:#fff;font-size:18px;font-weight:700"> <\/label> <sc-if value="{{sugNo}}"> <div data-k="h" role="group" aria-label="{{sugLabel}}" style="position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid #d9e2d3;border-radius:12px;box-shadow:0 12px 32px rgba(17,24,39,.16);overflow:hidden"> <sc-if value="{{hasSugs}}"> <div data-k="i" data-t="sugl" style="max-height:286px;overflow-y:auto;overscroll-behavior:contain"> <sc-for list="{{sugs}}" as="q"> <button data-k="j" type="button" class="fi" onClick="{{q.pick}}" style="{{q.row}}"> <sc-if value="{{q.rec}}"><svg data-k="k" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle data-k="l" cx="10" cy="10" r="7.5"/><path data-k="m" d="M10 5.8V10l2.8 1.8"/><\/svg><\/sc-if> <sc-if value="{{q.fnd}}"><svg data-k="n" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle data-k="o" cx="9" cy="9" r="5.8"/><path data-k="p" d="M13.4 13.4L17.2 17.2"/><\/svg><\/sc-if> <span data-k="q" style="flex:none;font-size:18px;font-weight:700">{{q.v}}<\/span> <sc-if value="{{q.hasSub}}"><span data-k="r" style="flex:1;min-width:0;font-size:16px;font-weight:500;line-height:1.35">{{q.sub}}<\/span><\/sc-if> <\/button> <\/sc-for> <\/div> <\/sc-if> <sc-if value="{{hasHint}}"><div data-k="s" role="status" style="{{hintStyle}}">{{sugHint}}<\/div><\/sc-if> <\/div> <\/sc-if> <\/div> <div data-k="t" data-sw="b" style="{{bWrap}}"> <label data-k="u" style="display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:700"><span data-k="v">아이 생년월일 6자리 <span data-k="w" style="font-size:15px;font-weight:500">예: 190523<\/span><\/span> <input data-k="x" type="text" name="pea-b" value="{{bday}}" onChange="{{typeB}}" onClick="{{openB}}" inputmode="numeric" maxlength="14" autocomplete="off" style="height:54px;box-sizing:border-box;padding:0 16px;border-radius:12px;border:1.5px solid #5f7d67;background:#fff;font-size:18px;font-weight:700"> <\/label> <sc-if value="{{sugB}}"> '+
+'<div data-k="y" role="group" aria-label="최근 입력" style="position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid #d9e2d3;border-radius:12px;box-shadow:0 12px 32px rgba(17,24,39,.16);overflow:hidden"> <sc-for list="{{sugs}}" as="q"> <button data-k="z" type="button" class="fi" onClick="{{q.pick}}" style="width:100%;box-sizing:border-box;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 16px;border:0;background:#fff;font-size:18px;font-weight:700;text-align:left"><svg data-k="10" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle data-k="11" cx="10" cy="10" r="7.5"/><path data-k="12" d="M10 5.8V10l2.8 1.8"/><\/svg>{{q.v}}<\/button> <\/sc-for> <\/div> <\/sc-if> <\/div> <sc-if value="{{hasErr}}"><div data-k="13" role="alert" style="padding:10px 14px;border-radius:12px;background:#ffdfcc;border:1px solid #c2622a;font-size:16px;font-weight:700">{{err}}<\/div><\/sc-if> <button data-k="14" type="button" onClick="{{go}}" disabled="{{goOff}}" style="{{goStyle}}">{{goLabel}}<\/button> <div data-k="15" style="font-size:15px;font-weight:500">3번 틀리면 잠기고 학원에 알려져요.<\/div> <\/div> <\/div> <\/div> <\/sc-if> <sc-if value="{{showHome}}"> <div data-k="16" inert="{{homeInert}}" style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column"> <div data-k="17" class="{{scCls}}" data-t="scroll" style="flex:1;min-height:0;overflow-y:auto"> <sc-if value="{{narrow}}"> <div data-k="18" style="background:#075a18;color:#fff"> <div data-k="19" style="max-width:560px;margin:0 auto;box-sizing:border-box;padding:8px 20px 22px"> <div data-k="1a" style="display:flex;align-items:center;min-height:44px"> <span data-k="1b" role="img" aria-label="PEA-I" style="display:flex;align-items:flex-end;font-size:22px;font-weight:800;line-height:1">PEA<span data-k="1c" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#9be36a;margin:0 2px 3px"><\/span>I<\/span> <button data-k="1d" type="button" class="fw" onClick="{{logout}}" disabled="{{outOff}}" style="margin-left:auto;min-height:44px;padding:0 0 0 16px;background:none;border:0;color:#fff;font-size:15px;font-weight:700">{{outLabel}}<\/button> <\/div> <h1 data-k="1e" data-t="hello" style="margin:6px 0 0;font-size:24px;font-weight:800;line-height:1.3">{{k.ko}} 학부모님<br data-k="1f">안녕하세요!<\/h1> <div data-k="1g" data-t="cls" style="font-size:16px;margin-top:6px">{{clsLine}}<\/div> <\/div> <\/div> <\/sc-if> <sc-if value="{{wide}}"> <div data-k="1h" style="background:#075a18;color:#fff"> <div data-k="1i" style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:0 40px;min-height:64px;display:flex;align-items:center;gap:14px"> <span data-k="1j" role="img" aria-label="PEA-I" style="display:flex;align-items:flex-end;font-size:26px;font-weight:800;line-height:1">PEA<span data-k="1k" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#9be36a;margin:0 2px 4px"><\/span>I<\/span> <span data-k="1l" style="font-size:17px;font-weight:700">Daily Update<\/span> <span data-k="1m" style="margin-left:auto;font-size:16px;font-weight:700">{{k.ko}} 학부모님<\/span> <button data-k="1n" type="button" class="fw" onClick="{{logout}}" disabled="{{outOff}}" style="min-height:44px;padding:0 16px;border-radius:10px;background:none;border:1.5px solid #fff;color:#fff;font-size:15px;font-weight:700">{{outLabel}}<\/button> <\/div> <\/div> <\/sc-if> <div data-k="1o" style="{{page}}"> <sc-if value="{{wide}}"> <div data-k="1p"> <h1 data-k="1q" data-t="hello" style="margin:0;font-size:30px;font-weight:800;line-height:1.3">{{k.ko}} 학부모님, 안녕하세요!<\/h1> <div data-k="1r" data-t="cls" style="font-size:17px;margin-top:6px">{{clsLine}}<\/div> <\/div> <\/sc-if> <sc-if value="{{hold}}"> '+
+'<div data-k="1s" role="note" data-t="hold" style="padding:12px 16px;border-radius:12px;background:#fff;border:1.5px solid #5f7d67;font-size:16px;font-weight:700">지금은 휴원 중이에요. 수업에 복귀하면 새 기록이 올라와요.<\/div> <\/sc-if> <sc-if value="{{hasCard}}"> <section data-k="1t" data-t="card" style="background:#fff;border:1.5px solid #c2622a;border-radius:16px;overflow:hidden"> <button data-k="1u" type="button" class="fi" onClick="{{toggleCard}}" aria-expanded="{{cardOpen}}" style="{{cardHead}}"> <span data-k="1v" data-t="cstep" style="{{cardP}}padding:2px 12px;border-radius:999px;background:#111827;color:#fff;font-size:15px;font-weight:700">{{card.step}}<\/span> <b data-k="1w" data-t="cwhen" style="{{cardD}}">{{card.when}}<\/b> <sc-if value="{{card.hasMeet}}"><span data-k="1x" data-t="cmeet" style="{{cardC}}">{{card.meet}}<\/span><\/sc-if> <span data-k="1y" style="{{cardT}}">{{cardBtn}}<svg data-k="1z" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="{{cardChev}}"><path data-k="20" d="M5 8l5 5 5-5"/><\/svg><\/span> <\/button> <sc-if value="{{cardOpen}}"> <div data-k="21" style="{{cardBody}}"> <div data-k="22" style="min-width:0"> <p data-k="23" data-t="clead" style="margin:0 0 12px;font-size:16px;font-weight:500">{{card.lead}}<\/p> <sc-for list="{{card.lines}}" as="ln"> <div data-k="24" data-t="cline" style="{{ln.row}}"><b data-k="25" style="flex:none;width:98px;font-weight:700">{{ln.d}}<\/b><span data-k="26" style="{{ln.st}}">{{ln.t}}<\/span><\/div> <\/sc-for> <\/div> <sc-if value="{{card.hasFoot}}"> <div data-k="27" style="min-width:0;display:flex;flex-direction:column;gap:12px"> <p data-k="28" data-t="cfoot" style="margin:0;font-size:16px;font-weight:500">{{card.foot}}<\/p> <\/div> <\/sc-if> <\/div> <\/sc-if> <\/section> <\/sc-if> <sc-if value="{{hasPrev}}"> <div data-k="29" data-t="prev" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 16px;border-radius:12px;background:#ffe9a8;border:1px solid #b98900"> <span data-k="2a" style="flex:1 1 200px;min-width:0;font-size:16px;font-weight:700">{{prevText}}<\/span> <button data-k="2b" type="button" onClick="{{goPrevUns}}" style="flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #111827;background:#fff;font-size:16px;font-weight:700">{{prevBtn}}<\/button> <\/div> <\/sc-if> <sc-if value="{{hasNote}}"> <div data-k="2c" role="status" data-t="note" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#ffdfcc;border:1px solid #c2622a"> <span data-k="2d" style="flex:1;min-width:0;font-size:16px;font-weight:700">{{note}}<\/span> <button data-k="2e" type="button" onClick="{{clearNote}}" style="flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #111827;background:#fff;font-size:15px;font-weight:700">닫기<\/button> <\/div> <\/sc-if> <div data-k="2f" style="{{cols}}"> <div data-k="2g" style="display:flex;flex-direction:column;gap:12px;min-width:0"> <div data-k="2h" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 4px"> <div data-k="2i" style="display:flex;align-items:center;gap:4px;margin-right:auto"> <sc-if value="{{hasNav}}"><button data-k="2j" type="button" onClick="{{prevM}}" disabled="{{noPrev}}" aria-label="{{prevLabel}}" style="{{navPrev}}"><svg data-k="2k" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-k="2l" d="M12.5 4.5L7 10l5.5 5.5"/><\/svg><\/button><\/sc-if> <h2 data-k="2m" aria-live="polite" data-t="month" style="margin:0;font-size:22px;font-weight:800;line-height:1.3;white-space:nowrap">{{monthTitle}}<\/h2> <sc-if value="{{hasNav}}"><button data-k="2n" type="button" onClick="{{nextM}}" disabled="{{noNext}}" aria-label="{{nextLabel}}" style="{{navNext}}">'+
+'<svg data-k="2o" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-k="2p" d="M7.5 4.5L13 10l-5.5 5.5"/><\/svg><\/button><\/sc-if> <\/div> <sc-if value="{{hasRecs}}"> <div data-k="2q" style="display:flex;align-items:center;gap:8px;margin-left:auto"> <span data-k="2r" data-t="sumx" style="{{sumXStyle}}">{{sumX}}<\/span> <sc-if value="{{hasUns}}"><span data-k="2s" data-t="sumsig" style="flex:none;padding:2px 10px;border-radius:999px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700;white-space:nowrap">{{sumSig}}<\/span><\/sc-if> <sc-if value="{{allSigned}}"><span data-k="2t" data-t="allsigned" style="flex:none;display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500;white-space:nowrap"><svg data-k="2u" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#075a18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-k="2v" d="M4.5 10.5l3.5 3.5 7.5-8"/><\/svg>모두 서명<\/span><\/sc-if> <\/div> <\/sc-if> <\/div> <sc-if value="{{legendN}}"><div data-k="2w" style="padding:0 4px;font-size:15px;font-weight:500"><b data-k="2x" style="font-weight:800;color:#075a18">O<\/b> 해냈어요 · <b data-k="2y" style="font-weight:800">X<\/b> 하지 못했어요<\/div><\/sc-if> <sc-if value="{{loading}}"><div data-k="2z" role="status" data-t="loading" style="padding:28px 16px;border-radius:16px;background:#fff;border:1px solid #d9e2d3;font-size:16px;font-weight:700;text-align:center">{{monthName}} 기록을 가져오고 있어요<\/div><\/sc-if> <sc-if value="{{hasLoadErr}}"> <div data-k="30" role="alert" data-t="loaderr" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px;border-radius:16px;background:#fff;border:1px solid #c2622a;font-size:16px;font-weight:700;text-align:center"> <span data-k="31">{{loadErr}}<\/span> <button data-k="32" type="button" onClick="{{reload}}" style="min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid #5f7d67;background:#fff;font-size:16px;font-weight:700">다시 시도<\/button> <\/div> <\/sc-if> <sc-if value="{{isEmpty}}"><div data-k="33" data-t="empty" style="padding:28px 16px;border-radius:16px;background:#fff;border:1px solid #d9e2d3;font-size:16px;font-weight:700;text-align:center">{{emptyText}}<\/div><\/sc-if> <sc-if value="{{hasDays}}"> <div data-k="34" style="{{listWrap}}"> <sc-for list="{{days}}" as="d"> <section data-k="35" data-day="{{d.d}}" data-kind="{{d.kind}}" style="{{d.box}}"> <sc-if value="{{d.rec}}"> <button data-k="36" type="button" class="fi" onClick="{{d.tap}}" aria-expanded="{{d.exp}}" aria-current="{{d.cur}}" style="{{d.head}}"> <span data-k="37" style="{{d.titleStyle}}"><span data-k="38" data-t="dtitle" style="display:block">{{d.title}}<\/span><sc-if value="{{d.hasTags}}"><span data-k="39" style="display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px"><sc-if value="{{d.isToday}}"><span data-k="3a" data-t="tag" style="{{d.tag}}">오늘<\/span><\/sc-if><sc-if value="{{d.mk}}"><span data-k="3b" data-t="tag" style="{{d.tag}}">보강<\/span><\/sc-if><sc-if value="{{d.hasCls}}"><span data-k="3c" data-t="tag" style="{{d.tag}}">{{d.cls}}<\/span><\/sc-if><\/span><\/sc-if><\/span> <span data-k="3d" data-t="dsum" style="{{d.sumStyle}}">{{d.sum}}<\/span> <sc-if value="{{d.unsigned}}"><span data-k="3e" data-t="chip" style="flex:none;padding:2px 10px;border-radius:999px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700;white-space:nowrap">서명 전<\/span><\/sc-if> <sc-if value="{{d.again}}"><span data-k="3f" data-t="chip" style="flex:none;padding:2px 10px;border-radius:999px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700;white-space:nowrap">다시 확인<\/span><\/sc-if> <sc-if value="{{d.sending}}"><span data-k="3g" data-t="chip" style="flex:none;font-size:15px;font-weight:700;white-space:nowrap">서명 저장 중<\/span><\/sc-if> <sc-if value="{{d.late}}">'+
+'<span data-k="3h" data-t="chip" style="flex:none;font-size:15px;font-weight:500;white-space:nowrap">{{d.lateText}}<\/span><\/sc-if> <sc-if value="{{d.signed}}"><span data-k="3i" data-t="chip" style="flex:none;display:inline-flex;align-items:center;gap:3px;font-size:15px;font-weight:500;white-space:nowrap"><svg data-k="3j" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#075a18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-k="3k" d="M4.5 10.5l3.5 3.5 7.5-8"/><\/svg>서명<\/span><\/sc-if> <sc-if value="{{d.nar}}"><svg data-k="3l" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="{{d.chev}}"><path data-k="3m" d="M5 8l5 5 5-5"/><\/svg><\/sc-if> <\/button> <\/sc-if> <sc-if value="{{d.plain}}"> <div data-k="3n" style="{{d.head}}"> <span data-k="3o" style="{{d.titleStyle}}"><span data-k="3p" data-t="dtitle" style="display:block">{{d.title}}<\/span><sc-if value="{{d.hasTags}}"><span data-k="3q" style="display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px"><sc-if value="{{d.isToday}}"><span data-k="3r" data-t="tag" style="{{d.tag}}">오늘<\/span><\/sc-if><sc-if value="{{d.mk}}"><span data-k="3s" data-t="tag" style="{{d.tag}}">보강<\/span><\/sc-if><\/span><\/sc-if><\/span> <span data-k="3t" data-t="dsum" style="{{d.sumStyle}}">{{d.sum}}<\/span> <\/div> <\/sc-if> <sc-if value="{{d.inline}}"> <div data-k="3u" style="{{d.det}}"> <sc-if value="{{d.changed}}"><div data-k="3v" role="note" data-t="changed" style="margin:0 0 8px;padding:10px 12px;border-radius:12px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700">{{d.changedText}}<\/div><\/sc-if> <sc-for list="{{d.groups}}" as="g"> <div data-k="3w" style="{{g.hStyle}}">{{g.h}}<\/div> <sc-for list="{{g.rows}}" as="r"> <div data-k="3x" data-row="{{r.i}}" data-v="{{r.v}}" style="display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-top:1px solid #e5ebdf"> <span data-k="3y" style="flex:1;min-width:0;padding-top:4px"> <span data-k="3z" data-t="rl" style="display:block;font-size:16px;font-weight:700">{{r.l}}<\/span> <sc-for list="{{r.notes}}" as="n"><span data-k="40" data-t="rn" style="display:block;margin-top:2px;font-size:15px;font-weight:500">{{n.t}}<\/span><\/sc-for> <\/span> <span data-k="41" data-t="rv" style="{{r.mark}}">{{r.v}}<\/span> <\/div> <\/sc-for> <\/sc-for> <sc-if value="{{d.canSign}}"><button data-k="42" type="button" data-t="signbtn" data-sign="{{d.d}}" onClick="{{d.sign}}" style="{{d.signStyle}}">{{d.signLabel}}<\/button><\/sc-if> <sc-if value="{{d.hasBox}}"><div data-k="43" data-t="{{d.boxKind}}" data-foot="{{d.d}}" tabindex="-1" role="{{d.boxRole}}" style="{{d.boxStyle}}"><sc-if value="{{d.signed}}"><svg data-k="44" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#075a18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path data-k="45" d="M4.5 10.5l3.5 3.5 7.5-8"/><\/svg><\/sc-if>{{d.boxText}}<\/div><\/sc-if> <\/div> <\/sc-if> <\/section> <\/sc-for> <\/div> <\/sc-if> <sc-if value="{{hasComing}}"><div data-k="46" data-t="coming" style="padding:4px 4px 0;font-size:15px;font-weight:500"><b data-k="47" style="font-weight:700">남은 수업<\/b> · {{comingText}}<\/div><\/sc-if> <\/div> <sc-if value="{{showPanel}}"> <section data-k="48" data-panel="{{sel.d}}" style="min-width:0;background:#fff;border:1px solid #d9e2d3;border-radius:16px;padding:24px 28px"> <div data-k="49" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px"> <h2 data-k="4a" data-t="dtitle" style="margin:0;font-size:22px;font-weight:800;line-height:1.3">{{sel.title}}<\/h2> <sc-if value="{{sel.isToday}}"><span data-k="4b" data-t="tag" style="{{sel.tag}}">오늘<\/span><\/sc-if> <sc-if value="{{sel.mk}}"><span data-k="4c" data-t="tag" style="{{sel.tag}}">보강<\/span><\/sc-if> <sc-if value="{{sel.hasCls}}"><span data-k="4d" data-t="tag" style="{{sel.tag}}">{{sel.cls}}<\/span><\/sc-if> '+
+'<span data-k="4e" data-t="dsum" style="{{sel.sumStyle}}">{{sel.sum}}<\/span> <sc-if value="{{sel.unsigned}}"><span data-k="4f" data-t="chip" style="flex:none;padding:2px 10px;border-radius:999px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700;white-space:nowrap">서명 전<\/span><\/sc-if> <sc-if value="{{sel.again}}"><span data-k="4g" data-t="chip" style="flex:none;padding:2px 10px;border-radius:999px;background:#ffe9a8;border:1px solid #b98900;font-size:15px;font-weight:700;white-space:nowrap">다시 확인<\/span><\/sc-if> <span data-k="4h" style="margin-left:auto;font-size:15px;font-weight:500"><b data-k="4i" style="font-weight:800;color:#075a18">O<\/b> 해냈어요 · <b data-k="4j" style="font-weight:800">X<\/b> 하지 못했어요<\/span> <\/div> <sc-if value="{{sel.changed}}"><div data-k="4k" role="note" data-t="changed" style="margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#ffe9a8;border:1px solid #b98900;font-size:16px;font-weight:700">{{sel.changedText}}<\/div><\/sc-if> <sc-for list="{{sel.groups}}" as="g"> <div data-k="4l" style="margin:20px 0 6px;font-size:15px;font-weight:500">{{g.h}}<\/div> <sc-for list="{{g.rows}}" as="r"> <div data-k="4m" data-row="{{r.i}}" data-v="{{r.v}}" style="display:flex;align-items:center;gap:16px;min-height:52px;box-sizing:border-box;padding:8px 0;border-top:1px solid #e5ebdf"> <span data-k="4n" data-t="rl" style="flex:none;width:200px;font-size:17px;font-weight:700">{{r.l}}<\/span> <span data-k="4o" data-t="rv" style="{{r.mark}}">{{r.v}}<\/span> <span data-k="4p" style="flex:1;min-width:0;font-size:16px;font-weight:500"><sc-for list="{{r.notes}}" as="n"><span data-k="4q" data-t="rn" style="display:block">{{n.t}}<\/span><\/sc-for><\/span> <\/div> <\/sc-for> <\/sc-for> <div data-k="4r" style="display:flex;justify-content:flex-end;margin-top:20px;padding-top:20px;border-top:1px solid #e5ebdf"> <sc-if value="{{sel.canSign}}"><button data-k="4s" type="button" data-t="signbtn" data-sign="{{sel.d}}" onClick="{{sel.sign}}" style="{{sel.signStyle}}">{{sel.signLabel}}<\/button><\/sc-if> <sc-if value="{{sel.hasBox}}"><div data-k="4t" data-t="{{sel.boxKind}}" data-foot="{{sel.d}}" tabindex="-1" role="{{sel.boxRole}}" style="{{sel.boxStyle}}"><sc-if value="{{sel.signed}}"><svg data-k="4u" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#075a18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path data-k="4v" d="M4.5 10.5l3.5 3.5 7.5-8"/><\/svg><\/sc-if>{{sel.boxText}}<\/div><\/sc-if> <\/div> <\/section> <\/sc-if> <\/div> <\/div> <\/div> <sc-if value="{{hasBar}}"> <div data-k="4w" data-t="bar" data-day="{{barDay}}" style="flex:none;background:#fff;border-top:1px solid #d9e2d3"> <div data-k="4x" style="{{barIn}}"> <sc-if value="{{barNav}}"><button data-k="4y" type="button" data-kind="{{barKind}}" onClick="{{nav}}" style="{{barStyle}}">{{barLabel}}<\/button><\/sc-if> <sc-if value="{{barHere}}"><div data-k="4z" data-kind="here" style="{{barBox}}white-space:nowrap;overflow:hidden">기록을 확인하고 서명해 주세요<\/div><\/sc-if> <sc-if value="{{barBusy}}"><div data-k="50" role="status" style="{{barBox}}background:#fff;border:1px solid #9cc79a">서명을 저장하고 있어요<\/div><\/sc-if> <sc-if value="{{barDone}}"><div data-k="51" style="{{barBox}}background:#e2f4dc;border:1px solid #9cc79a"><svg data-k="52" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#075a18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path data-k="53" d="M4.5 10.5l3.5 3.5 7.5-8"/><\/svg>{{barDoneText}}<\/div><\/sc-if> <\/div> <\/div> <\/sc-if> <\/div> <\/sc-if> <sc-if value="{{showSplash}}"> <button data-k="54" type="button" data-t="splash" onClick="{{skip}}" aria-label="{{splashLabel}}" class="{{splashCls}}" style="position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;width:100%;height:100%;border:0;padding:0 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#075a18;color:#fff;overflow:hidden"> '+
+'<span data-k="55" aria-hidden="true" style="{{spDisc}}"><\/span> <span data-k="56" aria-hidden="true" style="{{spMark}}"> <span data-k="57" class="sp-ll" style="display:inline-block;animation-delay:.74s">P<\/span><span data-k="58" class="sp-ll" style="display:inline-block;animation-delay:.66s">E<\/span><span data-k="59" class="sp-ll" style="display:inline-block;animation-delay:.58s">A<\/span> <span data-k="5a" style="{{spPeaBox}}"> <span data-k="5b" class="sp-ring" style="position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:#9be36a;opacity:0"><\/span> <span data-k="5c" class="sp-pea" style="position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:#9be36a"><\/span> <\/span> <span data-k="5d" class="sp-lr" style="display:inline-block;animation-delay:.58s">I<\/span> <\/span> <span data-k="5e" style="position:relative;display:block;max-width:100%;margin-top:44px;text-align:center"> <span data-k="5f" class="sp-up" style="{{spHello}}">{{k.ko}} 학부모님<\/span> <span data-k="5g" class="sp-up" style="{{spHello2}}">안녕하세요!<\/span> <\/span> <span data-k="5h" class="sp-up" aria-hidden="true" style="position:relative;display:flex;gap:10px;margin-top:38px;animation-delay:1.5s"> <span data-k="5i" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:1.7s"><\/span> <span data-k="5j" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:1.84s"><\/span> <span data-k="5k" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:1.98s"><\/span> <span data-k="5l" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:2.12s"><\/span> <span data-k="5m" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:2.26s"><\/span> <span data-k="5n" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:2.4s"><\/span> <span data-k="5o" class="sp-dot" style="width:10px;height:10px;border-radius:50%;background:#9be36a;animation-delay:2.54s"><\/span> <\/span> <span data-k="5p" class="sp-up" style="position:relative;display:block;margin-top:16px;font-size:16px;font-weight:500;line-height:1.5;animation-delay:1.5s">{{splashSub}}<\/span> <\/button> <\/sc-if> <\/div>';
+var CSS='button,input{font-family:inherit;color:#111827;line-height:inherit}\nbutton{cursor:pointer}\nbutton:disabled{cursor:default}\nbutton:focus-visible,input:focus-visible{outline:3px solid #111827;outline-offset:2px}\n.fi:focus-visible{outline-offset:-3px}\n.fw:focus-visible{outline-color:#fff}\n.fn:focus-visible{outline:none}\n[tabindex="-1"]:focus-visible{outline:3px solid #111827;outline-offset:2px}\n.ns{scrollbar-width:none}.ns::-webkit-scrollbar{display:none}\n.sp-pea{animation:pdrop .8s cubic-bezier(.3,1.4,.5,1) both}\n.sp-ll{animation:linl .5s cubic-bezier(.2,1,.3,1) both}\n.sp-lr{animation:linr .5s cubic-bezier(.2,1,.3,1) both}\n.sp-ring{animation:ring 1.1s .75s ease-out forwards}\n.sp-up{animation:up .6s cubic-bezier(.2,1,.3,1) both}\n.sp-dot{animation:dot .3s ease-out both}\n.sp-lift{animation:lift .65s cubic-bezier(.7,0,.2,1) both}\n@keyframes pdrop{0%{transform:translateY(-440px)}55%{transform:translateY(0) scale(1.18,.78)}75%{transform:translateY(-36px) scale(.94,1.06)}100%{transform:none}}\n@keyframes linl{from{opacity:0;transform:translateX(52px) scale(.7)}}\n@keyframes linr{from{opacity:0;transform:translateX(-30px) scale(.7)}}\n@keyframes ring{from{transform:scale(1);opacity:.55}to{transform:scale(16);opacity:0}}\n@keyframes up{from{opacity:0;transform:translateY(18px)}}\n@keyframes dot{from{background:rgba(255,255,255,.3);transform:scale(.7)}}\n@keyframes lift{to{transform:translateY(-100%)}}\n@media (prefers-reduced-motion:reduce){.sp-pea,.sp-ll,.sp-lr,.sp-ring,.sp-up,.sp-dot,.sp-lift{animation:none}}';
+var RT=null;
+class DCLogic{
+constructor(p){this.props=p||{};this.state={};}
+setState(o,cb){this.state=Object.assign({},this.state,typeof o==='function'?o(this.state,this.props):o);if(RT)RT.schedule(this);if(typeof cb==='function')Promise.resolve().then(cb);}
+forceUpdate(){if(RT)RT.schedule(this);}
+}
+class Component extends DCLogic {
+constructor(p){super(p);
+const w=(typeof window!=='undefined'&&window.innerWidth>0?window.innerWidth:390);
+this.state={view:'login',wide:w>=1000,tight:w<350,
+no:'',bday:'',sug:'',sugAll:true,err:'',busy:false,found:null,recent:this.recent0(),
+kid:null,today:'',months:[],month:'',data:null,loading:false,loadErr:'',open:{},sel:'',focus:'',cardOpen:false,pend:{},note:'',leaving:false,sv:''};
+this.cache={};this.q=[];this.sending=false;this.token='';this.fid=0;this.lid=0;this.fc={};this.skew=0;this.kd='';this.loadedAt=0;
+this.sg=0;this.ln={};this.bye=false;this.ent='';this.fq='';this.woke=false;this.onWake=null;this.due=false;this.wn=0;
+this.setRoot=el=>{this.root=el;this.watch();};
+this.onScroll=()=>this.watch();
+this.measure=()=>{const el=this.root,w=el&&el.offsetWidth?el.offsetWidth:(typeof window!=='undefined'?window.innerWidth:0);if(!w)return;const wide=w>=1000,tight=w<350;if(wide!==this.state.wide||tight!==this.state.tight)this.setState({wide:wide,tight:tight});else this.watch();};
+this.onVis=()=>{if(typeof document==='undefined'||document.visibilityState!=='visible')return;if(this.token&&this.state.view==='home'&&this.state.month&&Date.now()-this.loadedAt>60000)this.refresh(this.state.month,true);};
+}
+componentDidMount(){this.measure();
+if(typeof ResizeObserver!=='undefined'&&this.root){this.ro=new ResizeObserver(this.measure);this.ro.observe(this.root);}
+if(typeof window!=='undefined'){window.addEventListener('resize',this.measure);}
+if(typeof document!=='undefined'){document.addEventListener('visibilitychange',this.onVis);}
+const a=this.api();
+if(a.live)a.find('',()=>{this.woke=true;const f=this.onWake;this.onWake=null;if(f)f();else if(this.state.view==='login'&&this.state.sug==='b')this.forceUpdate();});
+else this.woke=true;
+}
+componentWillUnmount(){this.token='';this.q=[];this.onWake=null;clearTimeout(this.t);clearTimeout(this.ft);clearTimeout(this.rt);clearTimeout(this.st2);clearTimeout(this.wt);if(this.ro)this.ro.disconnect();if(this.scEl)this.scEl.removeEventListener('scroll',this.onScroll);this.scEl=null;
+if(typeof window!=='undefined')window.removeEventListener('resize',this.measure);if(typeof document!=='undefined')document.removeEventListener('visibilitychange',this.onVis);}
+watch(){const R=this.root;if(!R||!R.querySelector)return;const sc=R.querySelector('[data-t="scroll"]');
+if(sc!==this.scEl){if(this.scEl)this.scEl.removeEventListener('scroll',this.onScroll);this.scEl=sc||null;if(sc)sc.addEventListener('scroll',this.onScroll,{passive:true});}
+const d=this.tgt||'',was=this.state.sv;let v='';
+if(sc&&d){const el=R.querySelector('[data-sign="'+d+'"]');
+if(el){const a=el.getBoundingClientRect(),b=sc.getBoundingClientRect(),part=(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))/(a.height||1);if(part>=(was===d?0.4:0.6))v=d;}}
+if(v===was)return;
+this.wf=(this.wf||0)+1;if(this.wf===1)setTimeout(()=>{this.wf=0;},0);if(this.wf>4)return;
+this.setState({sv:v});}
+kst(){const t=new Date(Date.now()+this.skew+9*3600000).toISOString();return{day:t.slice(0,10),hm:t.slice(11,16),iso:t.slice(0,16)};}
+md(d){return(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일';}
+addD(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);}
+dowOf(d){return new Date(d+'T00:00:00Z').getUTCDay();}
+addM(m,n){const y=+m.slice(0,4),k=(+m.slice(5,7))-1+n,yy=y+Math.floor(k/12),mm=((k%12)+12)%12+1;return yy+'-'+(mm<10?'0':'')+mm;}
+mEnd(m){return this.addD(this.addM(m,1)+'-01',-1);}
+passToday(){const k=this.kst().day,d=this.kd&&this.kd>k?this.kd:k;return d.slice(2).replace(/-/g,'');}
+clock(v){const n=+v._now;if(n>0)this.skew=n-Date.now();if(/^\d{4}-\d\d-\d\d$/.test(String(v._kd||'')))this.kd=v._kd;}
+api(){
+if(this._api)return this._api;
+const self=this,g=typeof window!=='undefined'&&window.google&&window.google.script&&window.google.script.run;
+const DOOR='';
+if(DOOR){
+const call=(name,args,cb)=>{let done=false,tm=0,ac=null;
+const fin=v=>{if(done)return;done=true;clearTimeout(tm);const o=v&&typeof v==='object'?v:null;if(o)self.clock(o);try{cb(o);}catch(e){}};
+try{if(typeof AbortController==='function')ac=new AbortController();}catch(e){ac=null;}
+tm=setTimeout(()=>{fin(null);if(ac){try{ac.abort();}catch(e){}}},25000);
+try{fetch(DOOR,{method:'POST',body:JSON.stringify({f:name,a:args}),credentials:'omit',referrerPolicy:'no-referrer',signal:ac?ac.signal:undefined}).then(r=>r&&r.ok?r.json():null).then(fin,()=>fin(null));}catch(e){fin(null);}};
+this._api={live:true,find:(q,cb)=>call('parentFind',[q],cb),signIn:(no,pw,vid,cb)=>call('parentIn',[no,pw,vid],cb),
+load:(t,m,cb)=>call('parentLoad',[t,m],cb),sign:(t,d,dg,cb)=>call('parentSign',[t,d,dg],cb)};
+return this._api;
+}
+if(g&&typeof g.parentIn==='function'){
+const call=(name,args,cb)=>{let done=false,tm=0;
+const fin=v=>{if(done)return;done=true;clearTimeout(tm);const o=v&&typeof v==='object'?v:null;if(o)self.clock(o);try{cb(o);}catch(e){}};
+tm=setTimeout(()=>fin(null),25000);
+try{const r=window.google.script.run.withSuccessHandler(fin).withFailureHandler(()=>fin(null));r[name].apply(r,args);}catch(e){fin(null);}};
+this._api={live:true,find:(q,cb)=>call('parentFind',[q],cb),signIn:(no,pw,vid,cb)=>call('parentIn',[no,pw,vid],cb),
+load:(t,m,cb)=>call('parentLoad',[t,m],cb),sign:(t,d,dg,cb)=>call('parentSign',[t,d,dg],cb)};
+}else this._api=this.local();
+return this._api;
+}
+local(){
+const self=this,M=Component.M||(Component.M={sig:{},tries:0}),CLS='2R-KM1',WD=[1,5],KIDS={'0067':['이죄인','Jane'],'1004':['박찰리','Charlie']};
+const XS=[{0:'Workbook 교재를 준비하지 않았어요',1:'Workbook p.12–15 숙제를 완료하지 않았어요'},
+{3:'Vocab Quiz 55점 · 기준점 80점',4:'수업 중 휴대폰을 사용했어요'},
+{1:'Reading Log 숙제를 완료하지 않았어요',2:'Writing 숙제의 완성도가 부족했어요',3:'Vocab Quiz 60점 · 기준점 80점'},
+{3:'Vocab Quiz 50점 · 기준점 80점',6:'선생님 안내를 따르지 않았어요'},
+{0:'Workbook 교재를 준비하지 않았어요',1:'Workbook p.42–45 숙제를 완료하지 않았어요',2:'Writing 숙제의 완성도가 부족했어요',3:'Vocab Quiz 40점 · 기준점 80점',4:'수업 중 친구와 계속 이야기했어요',6:'선생님 안내를 따르지 않았어요'}];
+const K=x=>(+x.slice(5,7))+'월',kd=x=>K(x)+' '+(+x.slice(8,10))+'일';
+const build=no=>{const T=self.kst(),today=T.day,bad=no==='0067',back=[],days=[];let d=today,i;
+for(i=0;i<60&&back.length<5;i++){d=self.addD(d,-1);if(WD.indexOf(self.dowOf(d))>=0)back.unshift(d);}
+back.forEach((dd,j)=>days.push({d:dd,st:'out',x:bad?Object.keys(XS[j]).map(k=>({r:+k,t:XS[j][k]})):[],dg:bad?'0000000'+j:'o'}));
+if(WD.indexOf(self.dowOf(today))>=0)days.push(T.hm<'21:00'?{d:today,st:'wait',open:'21:00'}:{d:today,st:'out',x:[],dg:'o'});
+const m0=today.slice(0,7),end=self.mEnd(m0);for(d=self.addD(today,1);d<=end;d=self.addD(d,1))if(WD.indexOf(self.dowOf(d))>=0)days.push({d:d,st:'next'});
+if(!M.sig[no]){const pre=bad?['20:05','21:30']:['19:40','19:15','20:02','19:33'],o={};back.forEach((dd,j)=>{if(j<pre.length)o[dd]=dd+'T'+pre[j];});M.sig[no]=o;}
+days.forEach(x=>{if(x.st==='out'){const s=M.sig[no][x.d];if(s)x.sig={at:s,ok:true};else x.can=1;}});
+const tf=self.props&&self.props.teacherOf,tch=typeof tf==='function'?tf(CLS):'',ms={};ms[m0]=1;days.forEach(x=>{ms[x.d.slice(0,7)]=1;});
+let card=null;
+if(bad){const pm=self.addM(m0,-1),n1=self.addM(m0,1),e2=self.mEnd(self.addM(m0,2)),last=back[back.length-1];let c=self.addD(today,1);while(self.dowOf(c)!==2)c=self.addD(c,1);
+card={step:'Probation',when:kd(n1+'-01')+' – '+kd(e2),meet:'전화 상담 · '+kd(c)+' (화) 오후 6:00',
+lead:'Warning 이후 모니터링 기간 중 '+K(m0)+'에 Vocab Quiz를 4회 Fail하여 Probation이 적용되었습니다.',
+lines:[{d:kd(pm+'-20'),t:'Warning 적용 · '+K(pm)+' Vocab Quiz 4회 Fail'},{d:K(m0)+' 1–'+(+self.mEnd(m0).slice(8,10))+'일',t:'Warning 이후 모니터링 기간'},
+{d:kd(last),t:'Probation 적용 · '+K(m0)+' Vocab Quiz 4회 Fail'},{d:kd(n1+'-01')+'부터',t:'Probation 기간 · '+kd(e2)+'까지',b:1}],
+foot:'상담 시간에 '+(tch?tch+' 선생님':'담임 선생님')+'께서 학부모님 휴대폰으로 직접 연락드립니다.'};}
+return{today:today,hm:T.hm,days:days,months:Object.keys(ms).sort(),kid:{no:no,ko:KIDS[no][0],en:KIDS[no][1],cls:CLS,tch:tch},card:card};};
+const view=(no,m)=>{const b=build(no),mm=b.months.indexOf(m)>=0?m:b.today.slice(0,7);
+return{kid:b.kid,today:b.today,now:b.hm,month:mm,months:b.months,days:b.days.filter(x=>x.d.slice(0,7)===mm),card:b.card};};
+const later=f=>setTimeout(f,120),idOf=t=>{const s=String(t||'').slice(6);return KIDS[s]?s:'';},bare=s=>s.replace(/^0+(?=\d)/,'');
+return{live:false,
+find:(q,cb)=>later(()=>{q=String(q).replace(/\D/g,'');cb({ok:true,list:q?Object.keys(KIDS).filter(n=>n.indexOf(q)===0||bare(n).indexOf(q)===0).map(n=>({no:n,ko:KIDS[n][0],cls:CLS})):[]});}),
+signIn:(no,pw,vid,cb)=>later(()=>{const n=String(no).replace(/\s/g,''),id=/^\d{1,6}$/.test(n)?(n.length<4?('0000'+n).slice(-4):n):'';
+if(!n||!String(pw).trim()){cb({ok:false,why:'empty'});return;}
+if(M.tries>=3){cb({ok:false,why:'locked'});return;}
+if(!KIDS[id]||String(pw).trim()!==self.passToday()){M.tries++;cb({ok:false,why:M.tries>=3?'locked':'wrong',left:Math.max(0,3-M.tries)});return;}
+M.tries=0;cb({ok:true,token:'local.'+id,data:view(id,'')});}),
+load:(t,m,cb)=>later(()=>{const id=idOf(t);cb(id?{ok:true,data:view(id,String(m||''))}:{ok:false,why:'signin'});}),
+sign:(t,d,dg,cb)=>later(()=>{const id=idOf(t);if(!id){cb({ok:false,why:'signin'});return;}
+const ym=String(d).slice(0,7),x=view(id,ym).days.filter(z=>z.d===d)[0];
+if(!x||x.st!=='out'){cb({ok:false,why:'bad'});return;}
+if(!(x.sig&&x.sig.ok))M.sig[id][d]=self.kst().iso;
+cb({ok:true,data:view(id,ym)});})};
+}
+keepRecent(list){const D=['67','1004'],a=[];(Array.isArray(list)?list:[]).forEach(v=>{v=String(v);if(/^\d{1,6}$/.test(v)&&a.indexOf(v)<0)a.push(v);});
+D.forEach(v=>{if(a.indexOf(v)<0)a.push(v);});
+while(a.length>4){let i=a.length-1;while(i>=0&&D.indexOf(a[i])>=0)i--;if(i<0)break;a.splice(i,1);}
+return a;}
+recent0(){let v=null;try{v=JSON.parse(window.localStorage.getItem('pea-parent-recent')||'null');}catch(e){v=null;}return this.keepRecent(v);}
+vid(){if(this._vid)return this._vid;let v='';try{v=window.localStorage.getItem('pea-parent-vid')||'';}catch(e){}
+if(!/^[a-z0-9]{8,40}$/.test(v)){v='';const a='abcdefghijklmnopqrstuvwxyz0123456789';for(let i=0;i<16;i++)v+=a.charAt(Math.floor(Math.random()*36));try{window.localStorage.setItem('pea-parent-vid',v);}catch(e){}}
+this._vid=v;return v;}
+find(q){const id=++this.fid,c=this.fc[q];if(c&&Date.now()-c.at<60000){this.fq='';this.setState({found:c},()=>this.entered(c));return;}
+this.fq=q;
+this.api().find(q,a=>{const f={q:q,list:a&&a.ok&&Array.isArray(a.list)?a.list.filter(x=>x&&typeof x.no==='string').slice(0,8):[],more:!!(a&&a.more),fail:!(a&&a.ok),at:Date.now()};
+if(!f.fail)this.fc[q]=f;if(id!==this.fid)return;this.fq='';this.setState({found:f},()=>this.entered(f));});}
+oneOf(f,q){if(!f||f.q!==q||f.fail)return'';const bare=x=>x.replace(/^0+(?=\d)/,''),fit=f.list.filter(x=>x.no.indexOf(q)===0||bare(x.no).indexOf(q)===0);
+return fit.length&&((fit.length===1&&!f.more)||bare(fit[0].no)===bare(q))?fit[0].no:'';}
+entered(f){const q=this.ent;if(!q||!f||f.q!==q)return;this.ent='';const st=this.state;
+if(st.view!=='login'||st.busy||st.no.replace(/\D/g,'')!==q||st.bday.trim())return;
+const one=this.oneOf(f,q);if(one)this.pickNo(one);else this.go();}
+away(el){const s=this.state.sug;if(!s||this.state.view!=='login')return;for(let n=el;n&&n.getAttribute;n=n.parentNode)if(n.getAttribute('data-sw')===s)return;this.setState({sug:''});}
+pickNo(v){const run=()=>{if(this.state.view!=='login')return;this.setState({no:v,bday:this.passToday(),sug:'',err:'',busy:false},()=>this.go());};
+if(this.woke){run();return;}
+this.setState({no:v,sug:'',err:'',busy:true});this.onWake=run;}
+go(){const st=this.state;if(st.busy||st.view!=='login')return;this.ent='';
+const nv=st.no.replace(/\D/g,''),b0=st.bday.replace(/\D/g,''),bv=b0.length===8&&/^(19|20)/.test(b0)?b0.slice(2):b0;
+if(!st.no.trim()||!st.bday.trim()){this.setState({sug:'',err:'출결번호와 생년월일을 모두 적어 주세요.'});return;}
+if(!nv||nv.length>6){this.setState({sug:'',err:'출결번호는 숫자로 적어 주세요.'});return;}
+if(bv.length!==6){this.setState({sug:'',no:nv,err:'생년월일은 숫자 6자리로 적어 주세요. 예: 190523'});return;}
+this.setState({busy:true,sug:'',err:'',no:nv,bday:bv});const id=++this.lid;
+this.api().signIn(nv,bv,this.vid(),a=>{if(id!==this.lid||this.state.view!=='login')return;
+if(a&&a.ok&&typeof a.token==='string'&&a.token&&a.data&&a.data.kid&&a.data.month){this.enter(nv,a);return;}
+const why=a?String(a.why||''):'',left=a?+a.left:0;
+this.setState({busy:false,err:why==='wrong'?'출결번호나 생년월일이 맞지 않아요.'+(left>0?' 남은 횟수 '+left+'번':''):why==='locked'?'3번 틀려서 잠겼어요. 10분 뒤에 다시 시도하거나 학원으로 연락해 주세요.':why==='empty'?'출결번호와 생년월일을 모두 적어 주세요.':why==='busy'?'지금 접속이 많아요. 잠시 후 다시 시도해 주세요.':why==='ask'?'지금은 열 수 없어요. 학원으로 문의해 주세요.':'연결이 고르지 않아요. 잠시 후 다시 시도해 주세요.'});});}
+pick0(d){const out=(d&&d.days||[]).filter(x=>x.st==='out'),wt=this.waiting(d,{}),n=wt.length?wt[0].d:out.length?out[out.length-1].d:'',o={};if(n)o[n]=true;return{open:o,sel:n,focus:n};}
+enter(no,a){const d=a.data;this.token=a.token;this.cache={};this.cache[d.month]=d;this.loadedAt=Date.now();this.q=[];this.sending=false;this.ln={};this.bye=false;this.ent='';this.onWake=null;this.due=false;this.wn=0;
+const bare=String(d.kid.no||no).replace(/^0+(?=\d)/,''),rec=this.keepRecent([bare].concat(this.state.recent));
+try{window.localStorage.setItem('pea-parent-recent',JSON.stringify(rec));}catch(e){}
+clearTimeout(this.t);
+this.setState(Object.assign({view:'splash',busy:false,err:'',sug:'',found:null,recent:rec,kid:d.kid,today:String(d.today||''),months:Array.isArray(d.months)&&d.months.length?d.months:[d.month],month:d.month,data:d,loading:false,loadErr:'',cardOpen:false,pend:{},note:'',leaving:false,sv:''},this.pick0(d)));
+this.t=setTimeout(()=>this.liftSplash(),3000);
+const ms=this.state.months,i=ms.indexOf(d.month);
+if(i>0&&+String(d.today).slice(8,10)<=7)this.load(ms[i-1],b=>{if(!b||!b.ok||!b.data||!b.data.month)return;this.cache[b.data.month]=b.data;this.forceUpdate();});
+this.arm();}
+liftSplash(){clearTimeout(this.t);if(this.state.view!=='splash')return;this.setState({view:'lift'});this.t=setTimeout(()=>{if(this.state.view==='lift')this.setState({view:'home'});},650);}
+leave(msg){this.token='';this.q=[];this.sending=false;this.cache={};this.ln={};this.bye=false;this.ent='';this.onWake=null;this.due=false;this.wn=0;clearTimeout(this.t);clearTimeout(this.rt);clearTimeout(this.st2);clearTimeout(this.wt);
+this.setState({view:'login',no:msg?this.state.no:'',bday:'',sug:'',err:msg||'',busy:false,found:null,pend:{},data:null,kid:null,note:'',loading:false,loadErr:'',leaving:false,sv:''});}
+logout(){if(this.state.view==='login'||this.bye)return;
+if(!this.q.length&&!this.sending){this.leave('');return;}
+this.bye=true;this.setState({leaving:true});if(!this.sending){clearTimeout(this.st2);this.pump();}}
+goMonth(m){const st=this.state;if(!m||m===st.month||st.months.indexOf(m)<0)return;const c=this.cache[m];
+if(c){this.setState(Object.assign({month:m,data:c,loading:false,loadErr:''},this.pick0(c)));this.refresh(m,true);}
+else{this.setState({month:m,data:null,loading:true,loadErr:'',open:{},sel:'',focus:''});this.refresh(m,false);}}
+load(m,cb){const tk=this.token;if(!tk)return;const id=this.ln[m]=(this.ln[m]||0)+1,g=this.sg;
+this.api().load(tk,m,a=>{if(tk!==this.token||id!==this.ln[m])return;
+if(g!==this.sg&&a&&a.ok){this.load(m,cb);return;}
+cb(a);});}
+refresh(m,quiet){let n=0;if(!this.token)return;
+const run=()=>this.load(m,a=>{
+if(a&&a.ok&&a.data&&a.data.month){this.loadedAt=Date.now();this.take(a.data,m,!quiet);return;}
+if(a&&a.why==='signin'){this.leave('다시 로그인해 주세요.');return;}
+if(a&&a.why==='busy'&&n++<3){clearTimeout(this.rt);this.rt=setTimeout(run,2000*n);return;}
+if(this.state.month===m&&!this.state.data)this.setState({loading:false,loadErr:'기록을 불러오지 못했어요.'});});
+run();}
+take(d,asked,fresh){this.cache[d.month]=d;const st=this.state,o={};
+if(d.kid)o.kid=d.kid;if(d.today)o.today=String(d.today);if(Array.isArray(d.months)&&d.months.length)o.months=d.months;
+const here=st.month===d.month||(st.month===asked&&d.month!==asked);
+if(here){o.month=d.month;o.data=d;o.loading=false;o.loadErr='';if(fresh||!st.data||st.month!==d.month)Object.assign(o,this.pick0(d));}
+this.setState(o);this.due=false;this.wn=0;this.arm();}
+jit(){const v=this.vid();let h=7;for(let i=0;i<v.length;i++)h=(h*31+v.charCodeAt(i))%9973;return h%8000;}
+arm(){clearTimeout(this.wt);if(!this.token)return;
+const nowK=Date.now()+this.skew+9*3600000,k=new Date(nowK).toISOString().slice(0,10),a=this.state.data;
+let at=Date.parse(this.addD(k,1)+'T00:00:00Z');
+(a&&a.days||[]).forEach(x=>{if(x&&x.st==='wait'&&x.d===k&&/^\d\d:\d\d$/.test(String(x.open||''))){const t=Date.parse(x.d+'T'+x.open+':00Z');if(t<at)at=t;}});
+let ms=at-nowK+2000+this.jit();
+if(this.due||at<nowK)ms=Math.min(at<nowK?1800000:ms,30000*Math.pow(2,Math.min(6,Math.max(0,this.wn-1))));
+this.wt=setTimeout(()=>{if(!this.token||this.state.view==='login'||!this.state.month)return;this.due=true;this.wn++;this.arm();this.refresh(this.state.month,true);},Math.max(1000,Math.min(ms,2000000000)));}
+dayOf(d){const a=this.state.data;return a?(a.days||[]).filter(x=>x.d===d)[0]:null;}
+waiting(data,pend){return(data&&data.days||[]).filter(x=>x.st==='out'&&x.can&&!pend[x.d]).reverse();}
+signDay(d){const st=this.state,x=this.dayOf(d);if(!x||x.st!=='out'||!x.can||st.pend[d]||!this.token)return;
+const pend=Object.assign({},st.pend);pend[d]={dg:String(x.dg||''),n:0};const o={pend:pend};if(st.note&&st.note.d===d)o.note='';
+const R=this.root,rn=R&&R.getRootNode?R.getRootNode():null,ae=rn?rn.activeElement:null,had=!!(ae&&ae.getAttribute&&ae.getAttribute('data-sign')===d);
+this.setState(o,()=>{if(!had||!this.root||!this.root.querySelector)return;try{const b=this.root.querySelector('[data-foot="'+d+'"]');if(b&&b.focus)b.focus({preventScroll:true});}catch(e){}});
+this.q.push(d);this.pump();}
+show(d){const o=Object.assign({},this.state.open);o[d]=true;this.setState({open:o,focus:d,sel:d},()=>this.reveal(d));}
+toSign(d){const R=this.root;if(!R||!R.querySelector)return;
+try{const el=R.querySelector('[data-sign="'+d+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});}catch(e){}
+this.watch();}
+reveal(d){const R=this.root;if(!R||!R.querySelector)return;
+try{const el=R.querySelector('[data-day="'+d+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+const pn=this.state.wide?R.querySelector('[data-panel]'):null,sc=R.querySelector('[data-t="scroll"]');
+if(pn&&sc){const a=pn.getBoundingClientRect().top,b=sc.getBoundingClientRect().top;if(a<b)sc.scrollTop+=a-b-16;}}catch(e){}
+this.watch();}
+pump(){if(this.sending)return;
+if(!this.q.length){if(this.bye){this.bye=false;this.leave('');}return;}
+const d=this.q[0],p=this.state.pend[d],tk=this.token;
+if(!p||!tk){this.q.shift();this.pump();return;}
+this.sending=true;
+this.api().sign(tk,d,p.dg,a=>{if(tk!==this.token)return;this.sending=false;this.sg++;
+if(!a||(!a.ok&&a.why==='busy')){const n=p.n++;
+if(n<(this.bye?2:8)){clearTimeout(this.st2);this.st2=setTimeout(()=>this.pump(),[2,4,8,15,30,60,60,60][n]*1000);return;}
+this.q.shift();this.drop(d,this.md(d)+' 서명을 저장하지 못했어요. 연결을 확인하고 다시 눌러 주세요.',null);this.pump();return;}
+this.q.shift();
+if(a.why==='signin'){this.leave('다시 로그인해 주세요.');return;}
+if(a.data&&a.data.month)this.cache[a.data.month]=a.data;
+this.drop(d,a.ok?'':this.md(d)+(a.why==='changed'?' 기록이 바뀌어서 서명하지 않았어요. 바뀐 기록을 확인해 주세요.':a.why==='late'?' 기록은 서명할 수 있는 기간이 지났어요.':a.why==='closed'?' 서명은 지금 받을 수 없어요. 학원으로 문의해 주세요.':' 기록에 서명하지 못했어요. 다시 눌러 주세요.'),a.data&&a.data.month?a.data:null);
+if(!a.data&&a.why!=='closed')this.refresh(d.slice(0,7),true);
+this.pump();});}
+drop(d,note,data){const st=this.state,pend=Object.assign({},st.pend);delete pend[d];const o={pend:pend};
+if(note){o.note={d:d,t:note};if(this.bye){this.bye=false;o.leaving=false;}}
+else if(st.note&&st.note.d===d)o.note='';
+if(data&&data.month===st.month){o.data=data;if(data.today)o.today=String(data.today);}
+this.setState(o);if(o.data)this.arm();}
+renderVals(){
+const st=this.state,W=!!st.wide,T=!W&&!!st.tight;
+const L=[['수업 전','교재·준비물'],['수업 전','숙제 완료'],['수업 전','숙제 완성도'],['수업 전','시험 준비·기준 점수'],['수업 중','수업 집중'],['수업 중','수업 참여'],['수업 중','선생님 안내 따르기']];
+const WDN='일월화수목금토',md=d=>this.md(d),wd=d=>WDN.charAt(this.dowOf(d)),mdw=d=>md(d)+' ('+wd(d)+')';
+const at=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(String(s||''));if(!m)return'';const h=+m[4];return(+m[2])+'/'+(+m[3])+' '+(h<12?'오전':'오후')+' '+(h%12||12)+':'+m[5];};
+const hm=s=>{const m=/^(\d\d):(\d\d)$/.exec(String(s||''));if(!m)return'';const h=+m[1];return(h<12?'오전':'오후')+' '+(h%12||12)+':'+m[2];};
+const today=st.today||this.kst().day,ty=today.slice(0,4);
+const mName=m=>m?((m.slice(0,4)!==ty?m.slice(0,4)+'년 ':'')+(+m.slice(5,7))+'월'):'';
+const data=st.data,all=data&&Array.isArray(data.days)?data.days:[],kid=st.kid||{ko:'',cls:'',tch:''};
+const k={ko:String(kid.ko||'')},clsLine=String(kid.cls||'')+(kid.tch?' · '+kid.tch+' 선생님':'');
+const xChip='flex:none;padding:2px 10px;border-radius:999px;background:#ffdfcc;border:1px solid #c2622a;font-size:15px;font-weight:700;white-space:nowrap';
+const plain='flex:none;font-size:15px;font-weight:500;white-space:nowrap',soft='flex:0 1 auto;min-width:0;font-size:15px;font-weight:500';
+const tag='flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;padding:0 8px;border-radius:999px;background:#fff;border:1px solid #5f7d67;font-size:15px;font-weight:700;line-height:1.4;white-space:nowrap';
+const signBtn='min-height:54px;border-radius:12px;border:2px solid #04400f;background:#075a18;color:#fff;font-size:18px;font-weight:700;',footBox='min-height:54px;box-sizing:border-box;display:flex;align-items:center;gap:6px;border-radius:12px;font-weight:700;';
+const mark=x=>'flex:none;width:40px;height:32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:800;'+(x?'border-radius:8px;font-size:16px;background:#ffdfcc;border:1.5px solid #c2622a':'font-size:19px;color:#075a18');
+const shown=all.filter(x=>x&&(x.st==='out'||x.st==='wait'||(x.st==='off'&&x.d<=today))).slice().reverse();
+const days=shown.map((x,ix)=>{const d=x.d,rec=x.st==='out',p=st.pend[d],ok=rec&&!!(x.sig&&x.sig.ok),sending=rec&&!ok&&!!p,changed=rec&&!ok&&!!x.sig,
+uns=rec&&!ok&&!sending&&!!x.can,late=rec&&!ok&&!sending&&!x.can,xs=rec&&Array.isArray(x.x)?x.x:[],nx=xs.length,isOpen=!!st.open[d],isSel=st.sel===d;
+const rows=L.map((a,j)=>{const hit=xs.filter(z=>z&&z.r===j)[0],notes=hit?String(hit.t||'').split('\n').filter(Boolean).map(t=>({t:t})):[];
+return{i:j,g:a[0],l:a[1],v:hit?'X':'O',mark:mark(!!hit),notes:notes};});
+return{d:d,kind:x.st,rec:rec,plain:!rec,title:mdw(d),isToday:d===today,mk:!!x.mk,hasCls:!!x.c,cls:String(x.c||''),tag:tag,hasTags:d===today||!!x.mk||(rec&&!!x.c),
+sum:rec?(nx?'X '+nx:'모두 O'):x.st==='wait'?(x.open?'기록은 '+hm(x.open)+'에 열려요':'기록은 내일 열려요'):(x.why?x.why+'로 대체':'수업 없음'),
+sumStyle:rec?(nx?xChip:plain):soft,
+signed:ok,unsigned:uns&&!changed,again:uns&&changed,sending:sending,late:late,lateText:late?(changed?'서명 후 변경':'서명 없음'):'',changed:changed,canSign:uns,
+signedAt:ok?at(x.sig.at):'',changedText:changed?(x.can?'서명하신 뒤에 기록이 바뀌었어요. 다시 확인하고 서명해 주세요.':'서명하신 뒤에 기록이 바뀌었어요.')+(at(x.sig.at)?' 이전 서명 · '+at(x.sig.at):''):'',
+inline:!W&&rec&&isOpen,exp:W||!rec?undefined:isOpen,cur:W&&rec&&isSel?'true':undefined,
+tap:()=>{if(W){const o={};o[d]=true;this.setState({sel:d,open:o,focus:d},()=>this.reveal(d));}else{const o=Object.assign({},st.open);o[d]=!isOpen;this.setState(isOpen?{open:o}:{open:o,focus:d,sel:d});}},
+box:W?(ix?'border-top:1px solid #e5ebdf':''):'background:#fff;border:1px solid #d9e2d3;border-radius:16px;overflow:hidden',
+head:'width:100%;box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;border:0;text-align:left;'+(W?'min-height:60px;padding:10px 20px;background:'+(rec&&isSel?'#d6efcf':'#fff'):'min-height:60px;padding:12px '+(T?'12px':'16px')+';background:#fff'),
+titleStyle:(rec?'flex:1;min-width:0;':'flex:1 0 auto;white-space:nowrap;')+'line-height:1.3;'+(!W&&rec&&isOpen?'font-size:'+(T?'17px':'19px')+';font-weight:800':'font-size:17px;font-weight:700'),
+nar:!W&&rec,det:'padding:0 '+(T?'12px':'16px')+' 14px',
+chev:'flex:none;'+(isOpen?'transform:rotate(180deg)':''),
+groups:['수업 전','수업 중'].map((h,gi)=>({h:h,hStyle:'font-size:15px;font-weight:500;margin:'+(gi?'16px':'4px')+' 0 6px',rows:rows.filter(r=>r.g===h)})),
+signLabel:md(d)+' 확인 · 서명',sign:()=>this.signDay(d),
+signStyle:signBtn+(W?'width:340px;max-width:100%':'width:100%;margin-top:12px'),
+hasBox:rec&&!uns,boxKind:ok?'signed':sending?'sending':'late',boxRole:sending?'status':undefined,
+boxText:ok?'서명 완료 · '+at(x.sig.at):sending?'서명을 저장하고 있어요':'서명할 수 있는 기간이 지났어요',
+boxStyle:footBox+(W?'padding:8px 16px;font-size:16px;':'margin-top:12px;padding:8px 12px;font-size:15px;')+(ok?'background:#e2f4dc;border:1px solid #9cc79a':sending?'background:#fff;border:1px solid #9cc79a':'background:#fff;border:1px solid #d9e2d3')};});
+const recs=days.filter(d=>d.rec),selD=recs.filter(d=>d.d===st.sel)[0]||recs[0]||null;
+const outs=all.filter(x=>x&&x.st==='out'),totalX=outs.reduce((a,x)=>a+(Array.isArray(x.x)?x.x.length:0),0);
+const unsL=days.filter(d=>d.canSign),sendN=days.filter(d=>d.sending).length,allSigned=outs.length>0&&outs.every(x=>x.sig&&x.sig.ok);
+const foc=W?(selD&&selD.canSign?selD:null):unsL.filter(d=>d.d===st.focus&&st.open[d.d])[0],target=foc||unsL[0]||null,tOpen=!!(target&&(W?target===selD:st.open[target.d]));
+const here=!!(target&&tOpen&&st.sv===target.d);this.tgt=target&&tOpen?target.d:'';
+const coming=all.filter(x=>x&&x.st==='next'),cmax=5;
+const comingText=coming.slice(0,cmax).map((x,i)=>(i?(+x.d.slice(8,10))+'일':md(x.d))+' ('+wd(x.d)+')'+(x.mk?' 보강':'')).join(' · ')+(coming.length>cmax?' 외 '+(coming.length-cmax)+'일':'');
+const mi=st.months.indexOf(st.month),pmo=mi>0?st.months[mi-1]:'',nmo=mi>=0&&mi<st.months.length-1?st.months[mi+1]:'',hasNav=st.months.length>1;
+const pv=mi===st.months.length-1&&pmo?this.cache[pmo]:null,pN=pv?(pv.days||[]).filter(x=>x&&x.st==='out'&&x.can&&!st.pend[x.d]).length:0;
+const c=data&&data.card&&data.card.step?data.card:null;
+const tlT=W?'flex:1 1 180px;min-width:0':'flex:1 1 100%;min-width:0';
+const navB=on=>'flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:12px;border:1.5px solid #5f7d67;background:#fff;'+(on?'':'visibility:hidden');
+const t=this.passToday(),nv=st.no.trim(),bv=st.bday.trim(),qd=nv.replace(/\D/g,''),bare=s=>s.replace(/^0+(?=\d)/,'');
+let sugs=[],hint='';
+if(st.sug==='no'){
+if(st.sugAll||!qd)sugs=st.recent.map(v=>({v:v,sub:'',rec:true,fnd:false,hasSub:false,pick:()=>this.pickNo(v)}));
+else{const f=st.found,fit=(f&&f.list?f.list:[]).filter(x=>x.no.indexOf(qd)===0||bare(x.no).indexOf(qd)===0),exact=!!f&&f.q===qd;
+sugs=fit.map(x=>({v:x.no,sub:[x.ko,x.cls].filter(Boolean).join(' · '),rec:false,fnd:true,hasSub:true,pick:()=>this.pickNo(x.no)}));
+hint=!exact?(sugs.length?'':'찾고 있어요'):f.fail?'지금은 찾을 수 없어요. 출결번호를 끝까지 적어 주세요.':(!sugs.length?'이 숫자로 시작하는 출결번호가 없어요':f.more?'숫자를 더 적으면 더 좁혀져요':'');}
+}else if(st.sug==='b')sugs=[t].filter(v=>v!==bv&&(st.sugAll||v.indexOf(bv)===0)).map(v=>({v:v,pick:()=>this.setState({bday:v,sug:'',err:''})}));
+const sugOpen=sugs.length>0||!!hint;
+if(st.sug==='no')sugs.forEach((q,i)=>{q.row='width:100%;box-sizing:border-box;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 16px;border:0;background:#fff;text-align:left'+(i?';border-top:1px solid #e5ebdf':'');});
+return{k:k,days:days,sel:selD||{},wide:W,narrow:!W,setRoot:this.setRoot,clsLine:clsLine,
+hold:!!(data&&data.hold),
+hasCard:!!c,card:c?{step:String(c.step),when:String(c.when||''),meet:String(c.meet||''),hasMeet:!!c.meet,lead:String(c.lead||''),foot:String(c.foot||''),hasFoot:!!c.foot,
+lines:(Array.isArray(c.lines)?c.lines:[]).map((x,i,a)=>({d:String(x.d||''),t:String(x.t||''),st:tlT+(x.b?';font-weight:700':''),row:'display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 0;border-top:1px solid #e5ebdf;font-size:16px'+(i===a.length-1?';border-bottom:1px solid #e5ebdf':'')}))}:{lines:[]},
+monthTitle:mName(st.month)+(W?' 수업':''),monthName:mName(st.month),
+hasNav:hasNav,noPrev:!pmo,noNext:!nmo,prevLabel:pmo?'이전 달 '+mName(pmo):'이전 달',nextLabel:nmo?'다음 달 '+mName(nmo):'다음 달',navPrev:navB(!!pmo),navNext:navB(!!nmo),
+prevM:()=>this.goMonth(pmo),nextM:()=>this.goMonth(nmo),
+hasPrev:pN>0,prevText:pN>0?mName(pmo)+' 기록 '+pN+'개가 서명을 기다리고 있어요.':'',prevBtn:pmo?mName(pmo)+' 보기':'',goPrevUns:()=>this.goMonth(pmo),
+hasNote:!!st.note,note:st.note?String(st.note.t||''):'',clearNote:()=>this.setState({note:''}),
+loading:!!st.loading,hasLoadErr:!st.loading&&!!st.loadErr,loadErr:st.loadErr,reload:()=>{const m=st.month;this.setState({loading:true,loadErr:''});this.refresh(m,false);},
+hasDays:days.length>0,hasRecs:recs.length>0,isEmpty:!st.loading&&!st.loadErr&&!!data&&!days.length,emptyText:coming.length?'이 달에는 아직 열린 수업 기록이 없어요.':'이 달에는 수업 기록이 없어요.',
+legendN:!W&&recs.length>0,
+sumX:totalX?'X '+totalX:'모두 O',sumXStyle:totalX?xChip:plain,hasUns:unsL.length>0,allSigned:!unsL.length&&!sendN&&allSigned,sumSig:'서명 전 '+unsL.length,
+hasComing:coming.length>0,comingText:comingText,
+showPanel:W&&!!selD,
+page:W?'max-width:1120px;margin:0 auto;box-sizing:border-box;padding:32px 40px 48px;display:flex;flex-direction:column;gap:24px':'max-width:560px;margin:0 auto;box-sizing:border-box;padding:'+(T?'14px 12px 20px':'16px 16px 24px')+';display:flex;flex-direction:column;gap:16px',
+cols:W?'display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start':'display:block',
+listWrap:W?'background:#fff;border:1px solid #d9e2d3;border-radius:16px;overflow:hidden':'display:flex;flex-direction:column;gap:10px',
+cardOpen:st.cardOpen,cardBtn:st.cardOpen?'접기':'자세히',toggleCard:()=>this.setState({cardOpen:!st.cardOpen}),
+cardHead:'width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;border:0;background:#fff;text-align:left;min-height:64px;'+(W?'gap:6px 16px;padding:14px 24px':'gap:6px 12px;padding:14px '+(T?'12px':'16px')),
+cardP:'order:1;flex:none;'+(W?'':'margin-right:auto;'),
+cardD:'font-size:18px;font-weight:800;line-height:1.3;'+(W?'order:2;flex:none':'order:3;flex:1 1 100%'),
+cardC:'font-size:16px;font-weight:500;'+(W?'order:3;flex:1;min-width:0':'order:4;flex:1 1 100%'),
+cardT:'flex:none;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;'+(W?'order:4;margin-left:auto':'order:2'),
+cardChev:'flex:none;'+(st.cardOpen?'transform:rotate(180deg)':''),
+cardBody:W?'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start;padding:20px 24px 24px;border-top:1px solid #e5ebdf':'display:flex;flex-direction:column;gap:16px;padding:16px '+(T?'12px':'16px')+';border-top:1px solid #e5ebdf',
+hasBar:!!target||sendN>0||allSigned,barNav:!!target&&!here,barHere:here,barDay:target?target.d:'',barLabel:target?md(target.d)+(tOpen?' 서명하러 가기':' 기록 보기'):'',nav:()=>{if(!target)return;if(tOpen)this.toSign(target.d);else this.show(target.d);},
+barStyle:(W?'width:340px;':'width:100%;')+'min-height:54px;border-radius:12px;font-size:18px;font-weight:700;border:2px solid #075a18;background:#fff;color:#111827',barKind:tOpen?'goto':'view',
+barIn:W?'max-width:1120px;margin:0 auto;box-sizing:border-box;padding:12px 40px 14px;display:flex;justify-content:flex-end':'max-width:560px;margin:0 auto;box-sizing:border-box;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))',
+barBox:(W?'width:340px;':'')+'min-height:54px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px 12px;font-size:16px;font-weight:700;',
+scCls:W?'':'ns',
+barBusy:!target&&sendN>0,barDone:!target&&!sendN&&allSigned,barDoneText:mName(st.month)+' 수업을 모두 확인하고 서명했어요',
+sugs:sugs,sugOpen:sugOpen,sugNo:sugOpen&&st.sug==='no',sugB:sugs.length>0&&st.sug==='b',hasHint:!!hint,sugHint:hint,hasSugs:sugs.length>0,hintStyle:'min-height:48px;box-sizing:border-box;display:flex;align-items:center;padding:8px 16px;background:#fff;font-size:15px;font-weight:500'+(sugs.length?';border-top:1px solid #d9e2d3':''),sugLabel:st.sugAll||!qd?'최근 입력':'출결번호 찾기',closeSug:()=>this.setState({sug:''}),
+openNo:()=>{this.setState({sug:'no',sugAll:!qd});if(qd)this.find(qd);},openB:()=>this.setState({sug:'b',sugAll:true}),
+noWrap:'position:relative;'+(st.sug==='no'?'z-index:2':''),bWrap:'position:relative;'+(st.sug==='b'?'z-index:2':''),
+no:st.no,bday:st.bday,err:st.err,hasErr:!!st.err,goOff:!!st.busy,go:()=>this.go(),goLabel:st.busy?'확인하고 있어요':'들어가기',
+onEnter:el=>{if(el&&el.name==='pea-no'&&!bv&&qd){const f=st.found;
+if(f&&f.q===qd){const one=this.oneOf(f,qd);if(one){this.pickNo(one);return;}}
+else{/* the list for these digits is not here yet: Enter is kept for it */
+this.ent=qd;this.setState({sug:'no',sugAll:false,err:''});if(this.fq!==qd){clearTimeout(this.ft);this.find(qd);}return;}}
+this.go();},
+typeNo:e=>{const v=String(e.target.value||''),o={no:v,sug:'no',sugAll:false,err:''};this.ent='';if(this.onWake){this.onWake=null;o.busy=false;}this.setState(o);const q=v.replace(/\D/g,'');clearTimeout(this.ft);if(q)this.ft=setTimeout(()=>this.find(q),200);},
+typeB:e=>{const o={bday:String(e.target.value||''),sug:'b',sugAll:false,err:''};if(this.onWake){this.onWake=null;o.busy=false;}this.setState(o);},
+goStyle:'min-height:56px;border-radius:12px;font-size:18px;font-weight:700;'+(st.busy?'background:#fff;color:#111827;border:1.5px dashed #5f7d67;cursor:default':'background:#075a18;color:#fff;border:2px solid #04400f'),
+loginWrap:'position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto;display:flex;'+(W?'':'flex-direction:column'),
+brandOut:W?'flex:0 0 44%;box-sizing:border-box;min-height:100%;background:#075a18;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:64px':'flex:none;background:#075a18;color:#fff',
+brandIn:W?'max-width:440px':'max-width:560px;margin:0 auto;box-sizing:border-box;padding:44px 24px 30px',
+brandMark:'display:flex;align-items:flex-end;font-weight:800;line-height:1;font-size:'+(W?'92px':'46px'),
+brandPea:'display:inline-block;border-radius:50%;background:#9be36a;'+(W?'width:24px;height:24px;margin:0 5px 12px':'width:12px;height:12px;margin:0 3px 6px'),
+brandTitle:'font-weight:800;line-height:1.3;margin:'+(W?'32px 0 0;font-size:34px':'16px 0 0;font-size:22px'),
+brandSub:'font-weight:500;'+(W?'font-size:19px;margin-top:8px':'font-size:16px;margin-top:4px'),
+formOut:W?'flex:1;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:40px':'flex:none',
+formIn:W?'width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px':'max-width:560px;margin:0 auto;box-sizing:border-box;padding:24px 20px 32px;display:flex;flex-direction:column;gap:16px',
+hasBack:false,back:()=>{const f=this.props&&this.props.onBack;if(typeof f==='function')f();},
+backStyle:'z-index:3;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px;background:none;'+(W?'position:absolute;left:49px;top:24px':'position:relative;margin:-40px 0 -4px -15px'),
+isLogin:st.view==='login',showHome:st.view!=='login',showSplash:st.view==='splash'||st.view==='lift',splashCls:st.view==='lift'?'fn sp-lift':'fn',
+homeInert:st.view==='splash',outOff:!!st.leaving,outLabel:st.leaving?'서명 저장 중':'로그아웃',
+splashLabel:k.ko+' 학부모님 안녕하세요',splashSub:mName(today.slice(0,7))+' 수업 기록을 가져오고 있어요',
+spDisc:'position:absolute;left:50%;top:50%;border-radius:50%;background:#0a6b1f;'+(W?'width:700px;height:700px;margin:-350px 0 0 -350px':'width:560px;height:560px;margin:-280px 0 0 -280px'),
+spMark:'position:relative;display:flex;align-items:flex-end;font-weight:800;line-height:1;letter-spacing:-1px;font-size:'+(W?'124px':'92px'),
+spPeaBox:'position:relative;display:inline-block;'+(W?'width:32px;height:32px;margin:0 7px 16px':'width:24px;height:24px;margin:0 5px 12px'),
+spHello:'display:block;overflow-wrap:anywhere;font-weight:800;line-height:1.35;animation-delay:1.15s;font-size:'+(W?'36px':'28px'),
+spHello2:'display:block;font-weight:800;line-height:1.35;animation-delay:1.3s;font-size:'+(W?'36px':'28px'),
+skip:()=>this.liftSplash(),logout:()=>this.logout()};
+}
+}
+RT=(function(){
+var host=null,shadow=null,box=null,comp=null,H=[],HB=null,queued=false,prevFocus=null,prevOv=null,hushed=[],opts=null,crashed=false;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function lookup(p,scope){
+p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;
+var seg=p.split('.'),o=scope[seg[0]],i;for(i=1;i<seg.length&&o!=null;i++)o=o[seg[i]];return o;
+}
+function holes(s,scope){
+s=s.replace(/\s([A-Za-z_:][\w:.-]*)="\{\{\s*([^}]*?)\s*\}\}"/g,function(all,name,p){
+var v=lookup(p,scope);
+if(name==='onClick'||name==='onChange'||name==='ref'){if(typeof v!=='function')return '';HB.push(v);return ' data-p'+(name==='onClick'?'c':name==='onChange'?'i':'r')+'="'+(HB.length-1)+'"';}
+if(/^on[A-Z]/.test(name)||typeof v==='function')return '';
+if(v===false)return /^aria-/.test(name)?' '+name+'="false"':'';
+if(v==null)return '';
+if(v===true)return /^aria-/.test(name)?' '+name+'="true"':' '+name+'=""';
+return ' '+name+'="'+esc(v)+'"';
+});
+return s.replace(/\{\{\s*([^}]*?)\s*\}\}/g,function(all,p){var v=lookup(p,scope);return v==null||typeof v==='function'||typeof v==='object'?'':esc(v);});
+}
+function findClose(s,from,tag){
+var re=new RegExp('<'+tag+'\\b|</'+tag+'>','g'),d=1,m;re.lastIndex=from;
+while((m=re.exec(s))){if(m[0].charAt(1)==='/'){if(--d===0)return m.index;}else d++;}
+throw new Error('PEAParent: unclosed <'+tag+'>');
+}
+function expand(s,scope){
+var out='',i=0,m,re=/<(sc-if|sc-for)\b([^>]*)>/g;
+function attr(attrs,n){var a=attrs.match(new RegExp('\\b'+n+'="([^"]*)"'));return a?a[1].replace(/^\{\{|\}\}$/g,''):'';}
+while((re.lastIndex=i,m=re.exec(s))){
+out+=holes(s.slice(i,m.index),scope);
+var tag=m[1],b0=m.index+m[0].length,close=findClose(s,b0,tag),body=s.slice(b0,close);
+if(tag==='sc-if'){if(lookup(attr(m[2],'value'),scope))out+=expand(body,scope);}
+else{var list=lookup(attr(m[2],'list'),scope)||[],as=attr(m[2],'as')||'item',k,sc;
+for(k=0;k<list.length;k++){sc=Object.assign({},scope);sc[as]=list[k];sc.$index=k;out+=expand(body,sc);}}
+i=close+tag.length+3;
+}
+return out+holes(s.slice(i),scope);
+}
+function syncAttrs(a,b){
+var i,n,at;
+for(i=a.attributes.length-1;i>=0;i--){n=a.attributes[i].name;if(!b.hasAttribute(n))a.removeAttribute(n);}
+for(i=0;i<b.attributes.length;i++){at=b.attributes[i];if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);}
+}
+function same(x,y){return x.nodeType===1&&x.tagName===y.tagName&&x.namespaceURI===y.namespaceURI&&x.getAttribute('data-k')===y.getAttribute('data-k');}
+function morphEl(x,y){
+syncAttrs(x,y);
+if(x.tagName==='INPUT'){var v=y.getAttribute('value')||'';if(x.value!==v)x.value=v;}
+else morphKids(x,y);
+}
+function morphKids(a,b){
+var x=a.firstChild,y=b.firstChild,ny,m,t;
+while(y){
+ny=y.nextSibling;
+if(y.nodeType===1){
+m=x;while(m&&!same(m,y))m=m.nextSibling;
+if(m){while(x!==m){t=x.nextSibling;a.removeChild(x);x=t;}morphEl(x,y);x=x.nextSibling;}
+else a.insertBefore(y,x);
+}
+else if(x&&x.nodeType===y.nodeType){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;x=x.nextSibling;}
+else a.insertBefore(y,x);
+y=ny;
+}
+while(x){t=x.nextSibling;a.removeChild(x);x=t;}
+}
+function render(){
+queued=false;if(!comp||!box||!shadow)return;
+var had=!!shadow.activeElement,t=document.createElement('template'),html,rs,i,f;
+HB=[];
+try{html=expand(TPL,comp.renderVals());crashed=false;}
+catch(e){HB=null;
+if(!crashed&&typeof comp.leave==='function'){crashed=true;try{comp.leave('화면을 표시하지 못했어요. 다시 로그인해 주세요.');}catch(e2){}}
+throw e;}
+t.innerHTML=html;morphKids(box,t.content);H=HB;HB=null;
+if(typeof window.__PEAParentTest==='function')window.__PEAParentTest(box,html);   /* the checks compare the kept nodes with a fresh render */
+rs=box.querySelectorAll('[data-pr]');
+for(i=0;i<rs.length;i++){f=H[+rs[i].getAttribute('data-pr')];if(typeof f==='function')f(rs[i]);}
+if(had&&host&&!shadow.activeElement){try{host.focus({preventScroll:true});}catch(e){}}
+}
+function schedule(c){if(c!==comp||queued)return;queued=true;Promise.resolve().then(render);}
+function hit(e,a){var el=e.target;if(!el||!el.closest)return null;el=el.closest('['+a+']');return el&&box&&box.contains(el)?el:null;}
+function onAway(e){if(comp&&typeof comp.away==='function'&&e.target){try{comp.away(e.target);}catch(x){}}}
+function onClick(e){var el,f;onAway(e);el=hit(e,'data-pc');if(!el||el.disabled)return;f=H[+el.getAttribute('data-pc')];if(typeof f==='function')f(e);}
+function onInput(e){var el=hit(e,'data-pi'),f;if(!el)return;f=H[+el.getAttribute('data-pi')];if(typeof f==='function')f(e);}
+function onKey(e){
+if(e.isComposing||!comp||comp.state.view!=='login'||!e.target)return;
+var v;
+if(e.key==='Escape'){v=comp.renderVals();if(v.sugOpen&&typeof v.closeSug==='function'){e.preventDefault();v.closeSug();}return;}
+if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
+v=comp.renderVals();
+if(typeof v.onEnter==='function'){e.preventDefault();v.onEnter(e.target);}
+else if(typeof v.go==='function'){e.preventDefault();v.go();}
+}
+function hush(on){
+var kids=document.body.children,i,el;
+if(on){hushed=[];
+for(i=0;i<kids.length;i++){el=kids[i];if(el===host||/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(el.tagName))continue;
+hushed.push([el,el.hasAttribute('inert'),el.getAttribute('aria-hidden')]);el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}}
+else{
+for(i=0;i<hushed.length;i++){el=hushed[i][0];if(!hushed[i][1])el.removeAttribute('inert');
+if(hushed[i][2]==null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',hushed[i][2]);}
+hushed=[];}
+}
+function close(){
+if(!host)return;
+var c=comp,h=host,de=document.documentElement,bd=document.body;comp=null;
+try{if(c&&typeof c.componentWillUnmount==='function')c.componentWillUnmount();}catch(e){}
+try{shadow.removeEventListener('click',onClick);shadow.removeEventListener('input',onInput);shadow.removeEventListener('keydown',onKey);shadow.removeEventListener('focusin',onAway);}catch(e){}
+host=null;shadow=null;box=null;H=[];HB=null;queued=false;opts=null;crashed=false;
+try{if(h.parentNode)h.parentNode.removeChild(h);}catch(e){}
+try{hush(false);}catch(e){}
+if(prevOv){de.style.overflow=prevOv[0];if(bd)bd.style.overflow=prevOv[1];prevOv=null;}
+try{if(prevFocus&&prevFocus.focus&&document.contains(prevFocus))prevFocus.focus({preventScroll:true});}catch(e){}
+prevFocus=null;
+}
+function open(o){
+if(host||!document.body)return;
+var de=document.documentElement,bd=document.body,st;
+opts=o||{};prevFocus=document.activeElement;
+host=document.createElement('div');host.id='pea-parent-host';host.tabIndex=-1;
+host.setAttribute('style',['all:initial','display:block','position:fixed','top:0','right:0','bottom:0','left:0','z-index:2147483000','background:#f6f4ec','outline:none','-webkit-text-size-adjust:100%','text-size-adjust:100%','touch-action:manipulation','color-scheme:light'].join('!important;')+'!important');
+shadow=host.attachShadow({mode:'open'});
+st=document.createElement('style');st.textContent=CSS;shadow.appendChild(st);
+box=document.createElement('div');box.setAttribute('lang','ko');box.setAttribute('style','height:100%');shadow.appendChild(box);
+shadow.addEventListener('click',onClick);shadow.addEventListener('input',onInput);shadow.addEventListener('keydown',onKey);shadow.addEventListener('focusin',onAway);
+prevOv=[de.style.overflow,bd.style.overflow];de.style.overflow='hidden';bd.style.overflow='hidden';
+bd.appendChild(host);
+try{hush(true);}catch(e){}
+try{
+comp=new Component({onBack:function(){var cb=opts&&opts.onExit;close();if(typeof cb==='function')cb();},
+teacherOf:function(c){try{var f=opts&&opts.teacherOf,v=typeof f==='function'?f(c):'';return typeof v==='string'?v.trim().slice(0,30):'';}catch(e){return '';}}});
+render();
+if(typeof comp.componentDidMount==='function')comp.componentDidMount();
+}catch(e){close();throw e;}
+try{host.focus({preventScroll:true});}catch(e){}
+}
+return{open:open,close:close,isOpen:function(){return !!host;},schedule:schedule};
+})();
+window.PEAParent={open:RT.open,close:RT.close,isOpen:RT.isOpen};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var w=document.getElementById('pea-wait'),framed=true,l,a;
+function show(){if(w){w.style.webkitAnimation='none';w.style.animation='none';w.style.opacity='1';}}
+try{framed=window.top!==window.self;}catch(e){framed=true;}
+if(framed){
+try{if(w){while(w.firstChild)w.removeChild(w.firstChild);a=document.createElement('a');a.href=String(window.location.href).split('#')[0];a.target='_blank';a.rel='noopener';a.appendChild(document.createTextNode('Daily Update 열기'));w.appendChild(a);}}catch(e){}
+show();return;}
+if(window.location.protocol==='https:'){try{l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css';document.head.appendChild(l);}catch(e){}}
+try{window.PEAParent.open({});if(!window.PEAParent.isOpen())throw new Error('not open');if(w&&w.parentNode)w.parentNode.removeChild(w);}
+catch(e){show();}
+})();
+</script>
+</body>
+</html>
