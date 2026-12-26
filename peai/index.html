@@ -5,14 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#075a18">
 <meta property="og:title" content="PEA-I Portal">
 <meta property="og:description" content="Trial with made-up students">
 <title>PEA-I Portal</title>
-<!-- The short link of the portal's trial (made-up students only). To send it somewhere else, change the address in the two places below. -->
+<!-- The short link of the portal's trial (made-up students only). To send it somewhere else, change the address in the two places below.
+     What stands here while Google opens the portal (about 7 seconds): the portal's own green bar and ground, one line and a soft moving line, so
+     that the portal seems to be there already. Nothing to press: the page moves on by itself. Only if nothing has happened after 10 seconds a
+     link shows, for a browser that does not move on. No script and nothing fetched from anywhere. -->
 <meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/sparkacademy.co.kr/s/AKfycbw9TKItHE2MQMEwO6O-WWZ52MWLgcQpuT4ZzzH-DM48l_mBMvZeHGFf96_u2SZklK6A/exec">
-<style>html,body{margin:0;background:#f8f7f3;color:#111827}main{padding:72px 24px;text-align:center;font:700 20px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Segoe UI',system-ui,sans-serif}a{display:inline-block;margin-top:16px;padding:14px 28px;border-radius:12px;background:#0b7a24;color:#fff;text-decoration:none}</style>
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#f7f4ec;color:#17211b;font:16px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{flex:none;box-sizing:border-box;height:68px;padding:0 20px;display:flex;align-items:center;background:#075a18;color:#fff;font-size:18px;letter-spacing:.01em}
+header b{font-weight:800;margin-right:.3em}
+header i{display:inline-block;width:.36em;height:.36em;margin:0 .1em;border-radius:50%;background:#8fd67a;vertical-align:.14em}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 24px 18vh;text-align:center}
+h1{margin:0;font-size:22px;font-weight:800;line-height:1.3}
+p{margin:0;color:#46554c;font-size:16px}
+.line{width:168px;height:4px;margin:6px 0 4px;border-radius:2px;background:#dde1d3;overflow:hidden}
+.line::after{content:"";display:block;width:38%;height:100%;border-radius:2px;background:#075a18;animation:go 1.5s ease-in-out infinite}
+@keyframes go{from{transform:translateX(-110%)}to{transform:translateX(275%)}}
+.late{visibility:hidden;opacity:0;animation:late .5s 10s forwards;color:#075a18;font-weight:700;text-underline-offset:3px;padding:10px 6px}
+@keyframes late{to{visibility:visible;opacity:1}}
+@media(min-width:900px){header{height:76px;font-size:21px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.line::after{animation:none;width:100%;opacity:.3}}
+</style>
 </head>
 <body>
-<main>Opening the PEA-I Portal…<br><a href="https://script.google.com/a/macros/sparkacademy.co.kr/s/AKfycbw9TKItHE2MQMEwO6O-WWZ52MWLgcQpuT4ZzzH-DM48l_mBMvZeHGFf96_u2SZklK6A/exec">Open the portal</a></main>
+<header><b>PEA<i></i>I</b> Portal</header>
+<main>
+<h1>Opening the portal</h1>
+<p lang="ko">포털을 여는 중입니다</p>
+<div class="line" aria-hidden="true"></div>
+<a class="late" href="https://script.google.com/a/macros/sparkacademy.co.kr/s/AKfycbw9TKItHE2MQMEwO6O-WWZ52MWLgcQpuT4ZzzH-DM48l_mBMvZeHGFf96_u2SZklK6A/exec">Still here? Open the portal</a>
+</main>
 </body>
 </html>
