@@ -560,7 +560,7 @@ const newBook = (kind, house) => ({v: 1, kind, house: 'peai', layout: kind === '
 
 const bandTitle = b => b.kind === 'novel' ? cut(b.name) : b.house === 'peai' ? cut([b.level, b.name].filter(Boolean).join(' ')) : cut([b.name, b.level].filter(Boolean).join(' ')) + (b.kind === 'vocab' && cut(b.part) ? ': ' + cut(b.part) : '');
 const bookTitle = b => b.kind === 'novel' ? cut(b.name) : b.house === 'peai' ? cut([b.level, b.name].filter(Boolean).join(' ')) : cut([b.name, b.level].filter(Boolean).join(' '));
-const unitName = (b, u, i) => b.kind === 'novel' ? 'Lesson ' + (i + 1) : (cut(u.story) ? '\u201C' + typo(cut(u.story)) + '\u201D' : 'Story ' + (i + 1));
+const unitName = (b, u, i) => b.kind === 'novel' ? 'Lesson ' + (i + 1) : (cut(u.story) ? '\u201C' + esc(typo(cut(u.story))) + '\u201D' : 'Story ' + (i + 1));
 const bkClass = b => `bk k-${b.kind} b-${b.house}`;
 
 /* ---------- the pieces ---------- */
